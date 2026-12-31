@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --brand-sky-50: #f0f9ff;
+  --brand-sky-100: #e0f2fe;
+  --brand-sky-200: #bae6fd;
+  --brand-sky-500: #0ea5e9;
+  --brand-sky-600: #0284c7;
+  --brand-sky-700: #0369a1;
+  --brand-coral-50: #fff1f2;
+  --brand-coral-100: #ffe4e6;
+  --brand-coral-400: #fb7185;
+  --brand-coral-500: #f43f5e;
+  --brand-coral-600: #e11d48;
+  --brand-butter-50: #fefce8;
+  --brand-butter-100: #fef9c3;
+  --brand-butter-200: #fef08a;
+  --brand-butter-400: #facc15;
+  --brand-butter-600: #ca8a04;
+  --brand-butter-900: #713f12;
+
+  --surface-bg: #f4f9fd;
+  --surface-card: #ffffff;
+  --surface-subtle: #f8fafc;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: #94a3b8;
+  accent-color: #0284c7;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-bg: #0b1220;
+  --surface-card: #111b2e;
+  --surface-subtle: #162238;
+  --border-subtle: #25344f;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #475569;
+  accent-color: #38bdf8;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    font-family:
+      'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Responsive data table container with container query fallback */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.leo-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.leo-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+}
+
+@supports not (scrollbar-color: auto) {
+  .table-wrapper::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .table-wrapper::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  .table-wrapper::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Print stylesheet for receipts, invoices, and reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-surface {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
